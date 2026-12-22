@@ -45,3 +45,6 @@ def reset_password():
     if cursor.rowcount == 0:
         return jsonify(error="user not found"), 404
     return jsonify(status="password updated"), 200
+
+
+# Webhook integration test: verify PR update detection.
