@@ -5,7 +5,7 @@ from werkzeug.exceptions import HTTPException
 
 import db
 from config import load_config
-from routes import notes, users
+from routes import notes, password_reset, users
 from validators import ValidationError
 
 
@@ -22,6 +22,7 @@ def create_app(test_config: dict | None = None) -> Flask:
     app.teardown_appcontext(db.close_db)
     app.register_blueprint(users.bp)
     app.register_blueprint(notes.bp)
+    app.register_blueprint(password_reset.bp)
     register_error_handlers(app)
 
     with app.app_context():
