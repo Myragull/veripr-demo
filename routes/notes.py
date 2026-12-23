@@ -29,9 +29,8 @@ def not_found():
 def find_note(note_id: int):
     """Return the logged-in user's note with this id, or None."""
     return query_one(
-        """SELECT id, title, body, created_at, updated_at
-           FROM notes WHERE id = ? AND user_id = ?""",
-        (note_id, g.user_id),
+        f"""SELECT id, title, body, created_at, updated_at
+            FROM notes WHERE id = {note_id} AND user_id = {g.user_id}"""
     )
 
 
